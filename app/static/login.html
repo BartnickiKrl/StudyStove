@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logowanie – StudyStove</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script type="module" src="/static/login.js"></script>
+</head>
+<body>
+  <main class="auth">
+    <div class="auth-head">
+      <a class="brand" href="/">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#c2410c"/>
+          <path d="M9 16h14v4.5a4 4 0 0 1-4 4h-6a4 4 0 0 1-4-4z" fill="#fff"/>
+          <path d="M7 16h18" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <path d="M13.5 8.5c-1 1.2 1 2.3 0 3.5M18.5 8.5c-1 1.2 1 2.3 0 3.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+        </svg>
+        <span>Study<b>Stove</b></span>
+      </a>
+      <p>Plan posiłków dopasowany do Ciebie</p>
+    </div>
+
+    <section class="card" id="auth-card">
+      <div class="tabs" role="tablist" aria-label="Logowanie lub rejestracja">
+        <button class="tab" type="button" role="tab" id="tab-login" aria-controls="panel-login" aria-selected="true">Logowanie</button>
+        <button class="tab" type="button" role="tab" id="tab-register" aria-controls="panel-register" aria-selected="false" tabindex="-1">Rejestracja</button>
+      </div>
+
+      <!-- Logowanie -->
+      <div role="tabpanel" id="panel-login" aria-labelledby="tab-login">
+        <div class="alert" hidden data-alert></div>
+        <form id="login-form" class="stack" novalidate>
+          <div class="field" data-field="username">
+            <label for="login-username">Nazwa użytkownika lub e-mail <span class="req" aria-hidden="true">*</span></label>
+            <input id="login-username" name="username" type="text" autocomplete="username" required aria-describedby="login-username-error">
+            <p class="field-error" id="login-username-error"></p>
+          </div>
+          <div class="field" data-field="password">
+            <label for="login-password">Hasło <span class="req" aria-hidden="true">*</span></label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required aria-describedby="login-password-error">
+            <p class="field-error" id="login-password-error"></p>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Zaloguj się</button>
+        </form>
+        <p class="switch">Nie masz konta? <button class="link" type="button" data-goto="register">Zarejestruj się</button></p>
+      </div>
+
+      <!-- Rejestracja -->
+      <div role="tabpanel" id="panel-register" aria-labelledby="tab-register" hidden>
+        <div class="alert" hidden data-alert></div>
+        <p class="note"><span class="step">Krok 1 z 2</span><br>Pola oznaczone <span class="req">*</span> są obowiązkowe.</p>
+        <form id="register-form" novalidate>
+          <fieldset class="section">
+            <legend class="section-title">Konto</legend>
+            <div class="grid">
+              <div class="field" data-field="username">
+                <label for="reg-username">Nazwa użytkownika <span class="req" aria-hidden="true">*</span></label>
+                <input id="reg-username" name="username" type="text" autocomplete="username" required minlength="3" maxlength="30" aria-describedby="reg-username-error">
+                <p class="field-error" id="reg-username-error"></p>
+              </div>
+              <div class="field" data-field="email">
+                <label for="reg-email">E-mail <span class="req" aria-hidden="true">*</span></label>
+                <input id="reg-email" name="email" type="email" autocomplete="email" required aria-describedby="reg-email-error">
+                <p class="field-error" id="reg-email-error"></p>
+              </div>
+              <div class="field" data-field="password">
+                <label for="reg-password">Hasło <span class="req" aria-hidden="true">*</span> <span class="hint">(min. 8 znaków)</span></label>
+                <input id="reg-password" name="password" type="password" autocomplete="new-password" required minlength="8" aria-describedby="reg-password-error">
+                <p class="field-error" id="reg-password-error"></p>
+              </div>
+              <div class="field" data-field="password_confirm">
+                <label for="reg-password-confirm">Powtórz hasło <span class="req" aria-hidden="true">*</span></label>
+                <input id="reg-password-confirm" name="password_confirm" type="password" autocomplete="new-password" required aria-describedby="reg-password-confirm-error">
+                <p class="field-error" id="reg-password-confirm-error"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Pola profilu generuje common.js na podstawie GET /users/options -->
+          <div id="register-profile-fields"></div>
+
+          <fieldset class="section">
+            <legend class="section-title">Lodówka</legend>
+            <p class="note">Masz coś w lodówce? Wpisz każdy produkt w osobnym polu – wykorzystamy to przy układaniu planu. Możesz to pominąć i uzupełnić później w profilu.</p>
+            <div id="register-fridge"></div>
+          </fieldset>
+
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Dalej</button>
+          </div>
+        </form>
+        <p class="switch">Masz już konto? <button class="link" type="button" data-goto="login">Zaloguj się</button></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

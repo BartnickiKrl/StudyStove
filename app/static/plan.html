@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mój plan – StudyStove</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script type="module" src="/static/plan.js"></script>
+</head>
+<body>
+  <header class="topbar" data-nav></header>
+
+  <main class="page">
+    <h1 class="page-title plan-title">Mój plan</h1>
+
+    <p class="empty" id="loading">Wczytywanie…</p>
+    <div class="alert" hidden data-alert="plan"></div>
+
+    <!-- Brakuje danych: oceny dań / wolny czas -->
+    <section class="card" id="setup" aria-labelledby="setup-title" hidden>
+      <div class="empty-state">
+        <h2 class="card-title" id="setup-title">Uzupełnij wszystkie dane w karcie „Edytuj profil”</h2>
+        <p class="muted">Gdy wszystko będzie gotowe, w tym miejscu pojawi się przycisk PlanIT.</p>
+        <ul class="checklist" data-checklist></ul>
+        <a class="btn btn-primary" href="/profile" id="setup-link">Przejdź do edycji profilu</a>
+      </div>
+    </section>
+
+    <!-- Wszystko gotowe, planu jeszcze nie ma -->
+    <section class="card" id="start" aria-labelledby="start-title" hidden>
+      <div class="empty-state">
+        <h2 class="card-title" id="start-title">Wszystko gotowe!</h2>
+        <p class="muted">Kliknij PlanIT, a ułożymy Ci cały tydzień: posiłki, gotowanie, zakupy i treningi.</p>
+        <ul class="checklist" data-checklist></ul>
+        <button class="btn btn-primary btn-lg" type="button" data-generate>PlanIT</button>
+        <p class="generate-note" data-generate-note aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- Plan tygodnia -->
+    <section class="card" id="plan-content" aria-labelledby="plan-title" hidden>
+      <h2 class="sr-only" id="plan-title">Plan tygodnia</h2>
+      <p class="page-lead plan-lead">Kliknij kafelek, żeby zobaczyć, co trzeba zrobić.</p>
+      <div class="toolbar">
+        <ul class="legend">
+          <li><span class="swatch type-gotowanie"></span> Gotowanie</li>
+          <li><span class="swatch type-zakupy"></span> Zakupy</li>
+          <li><span class="swatch type-trening"></span> Trening</li>
+          <li><span class="swatch type-jedzenie"></span> Jedzenie</li>
+        </ul>
+      </div>
+      <div id="plan"></div>
+      <div class="next-week">
+        <div class="next-week-info" id="next-week-info">
+          <p><b id="next-week-title">Przed zaplanowaniem nowego tygodnia:</b></p>
+          <ul class="checklist" data-checklist></ul>
+        </div>
+        <div class="actions">
+          <p class="generate-note" data-generate-note aria-live="polite"></p>
+          <button class="btn btn-primary" type="button" data-generate>Zaplanuj nowy tydzień</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="slot-dialog" id="slot-dialog" aria-labelledby="slot-title">
+    <div class="slot-dialog-head" id="slot-head">
+      <div>
+        <h2 id="slot-title"></h2>
+        <p id="slot-time"></p>
+      </div>
+      <button class="close-btn" type="button" id="slot-close" aria-label="Zamknij">×</button>
+    </div>
+    <div class="slot-dialog-body" id="slot-body"></div>
+  </dialog>
+</body>
+</html>
