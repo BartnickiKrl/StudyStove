@@ -31,6 +31,7 @@ class MealCreate(BaseModel):
     ostre: Literal[0, 1] = 0
     czas_przygotowania: int = Field(gt=0, le=600)
     koszt: MealCost
+    kalorie: int | None = Field(default=None, gt=0, le=5000)  # kcal na porcję
 
 
 class UserMealAssign(MealCreate):
@@ -47,6 +48,7 @@ class MealResponse(BaseModel):
     ostre: int
     czas_przygotowania: int
     koszt: MealCost
+    kalorie: int | None = None
 
     class Config:
         from_attributes = True

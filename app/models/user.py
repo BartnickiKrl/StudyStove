@@ -16,6 +16,8 @@ class User(Base):
     gender = Column(String, nullable=False)
     budget = Column(Float, nullable=False)
     workouts_per_week = Column(Integer, nullable=False)
+    workout_commute = Column(Integer, nullable=False, default=0, server_default="0")  # dojazd na trening w jedną stronę, min
+    workout_duration = Column(Integer, nullable=False, default=60, server_default="60")  # sam trening, min
     training_goal = Column(String, nullable=False)
     diet_type = Column(String, nullable=False)
 

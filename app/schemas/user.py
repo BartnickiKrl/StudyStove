@@ -50,6 +50,8 @@ class UserCreate(BaseModel):
     age: int = Field(gt=12, lt=120)
     budget: float = Field(ge=0)
     workouts_per_week: int = Field(ge=0, le=14)
+    workout_commute: int = Field(default=0, ge=0, le=180)  # dojazd na trening w jedną stronę (min)
+    workout_duration: int = Field(default=60, ge=15, le=300)  # czas samego treningu (min)
 
     gender: Gender
     training_goal: TrainingGoal
@@ -68,13 +70,23 @@ class UserCreate(BaseModel):
             return [item.strip().lower() for item in v.split(",") if item.strip()]
         return v
 
+    # bcrypt obsługuje maks. 72 bajty – dłuższe hasło skończyłoby się błędem 500
+    @field_validator("password")
+    @classmethod
+    def password_max_bytes(cls, v):
+        if len(v.encode("utf-8")) > 72:
+            raise ValueError("Hasło jest za długie (maks. 72 bajty).")
+        return v
+
 class UserUpdate(BaseModel):
     weight: float | None = Field(default=None, gt=30, lt=300)
     height: float | None = Field(default=None, gt=100, lt=250)
     age: int | None = Field(default=None, gt=12, lt=120)
-    gender: str | None = None
+    gender: Gender | None = None
     budget: float | None = Field(default=None, ge=0)
     workouts_per_week: int | None = Field(default=None, ge=0, le=14)
+    workout_commute: int | None = Field(default=None, ge=0, le=180)
+    workout_duration: int | None = Field(default=None, ge=15, le=300)
     
     training_goal: TrainingGoal | None = None
     diet_type: DietType | None = None
@@ -104,6 +116,8 @@ class UserResponse(BaseModel):
     gender: str
     budget: float
     workouts_per_week: int
+    workout_commute: int = 0
+    workout_duration: int = 60
     training_goal: TrainingGoal
     diet_type: DietType
     allergies: list[str]

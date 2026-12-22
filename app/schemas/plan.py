@@ -15,6 +15,8 @@ class ActivityType(str, Enum):
     COOKING = "gotowanie"
     SHOPPING = "zakupy"
     WORKOUT = "trening"
+    EATING = "jedzenie"  # zjedzenie porcji dania (nie musi być w wolnym czasie)
+    FREE = "wolny"  # wolny czas zaznaczony przez użytkownika, jeszcze bez aktywności
 
 
 class ShoppingItem(BaseModel):
@@ -48,6 +50,12 @@ class TimeSlotCreate(BaseModel):
                 raise ValueError("Dla aktywności 'zakupy' wymagana jest niepusta shopping_list.")
             self.meal_id = None
             self.recipe = None
+
+        elif self.activity_type == ActivityType.EATING:
+            if self.meal_id is None:
+                raise ValueError("Dla aktywności 'jedzenie' wymagane jest meal_id.")
+            self.recipe = None
+            self.shopping_list = None
 
         else:#Trening/czas wolny
             self.meal_id = None

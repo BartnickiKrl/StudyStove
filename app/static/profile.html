@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mój profil – StudyStove</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script type="module" src="/static/profile.js"></script>
+</head>
+<body>
+  <header class="topbar" data-nav></header>
+
+  <main class="page">
+    <p class="loading" id="loading">Wczytywanie profilu…</p>
+
+    <div id="profile" hidden>
+      <span class="step" id="step" hidden>Krok 2 z 2</span>
+      <div class="profile-head">
+        <div class="avatar" id="avatar" aria-hidden="true"></div>
+        <div>
+          <h1 id="profile-username"></h1>
+          <p id="profile-email"></p>
+        </div>
+      </div>
+
+      <div class="alert" hidden data-alert="welcome"></div>
+
+      <div class="tabs profile-tabs" role="tablist" aria-label="Sekcje profilu">
+        <button class="tab" type="button" role="tab" id="tab-dane" aria-controls="panel-dane" aria-selected="true">Dane personalne</button>
+        <button class="tab" type="button" role="tab" id="tab-oceny" aria-controls="panel-oceny" aria-selected="false" tabindex="-1">Oceny dań <span class="tab-badge" id="unrated-badge" hidden></span></button>
+        <button class="tab" type="button" role="tab" id="tab-czas" aria-controls="panel-czas" aria-selected="false" tabindex="-1">Wolny czas <span class="tab-badge" id="free-badge" hidden>!</span></button>
+      </div>
+
+      <section class="card" role="tabpanel" id="panel-dane" aria-labelledby="tab-dane">
+        <h2 class="card-title" id="edit-title">Edycja profilu</h2>
+        <p class="note">Na podstawie tych danych układamy Twój plan posiłków. Pola oznaczone <span class="req">*</span> są obowiązkowe.</p>
+        <div class="alert" hidden data-alert></div>
+        <form id="profile-form" novalidate>
+          <!-- Pola profilu generuje common.js na podstawie GET /users/options -->
+          <div id="profile-fields"></div>
+          <div class="actions">
+            <button class="btn btn-secondary" type="button" id="reset-btn">Cofnij zmiany</button>
+            <button class="btn btn-primary" type="submit">Zapisz zmiany</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" role="tabpanel" id="panel-oceny" aria-labelledby="tab-oceny" hidden>
+        <h2 class="card-title">Oceny dań</h2>
+        <p class="note">
+          Kliknij gwiazdkę, żeby ocenić danie: pierwsza od lewej to 1, ostatnia to 5. Ocena zapisuje się od razu
+          i możesz ją zmienić w każdej chwili. Na jej podstawie dobieramy dania, a przed ułożeniem planu
+          wszystkie dania muszą być ocenione.
+        </p>
+        <div class="alert" hidden data-alert="ratings"></div>
+        <p class="ratings-summary" id="ratings-summary" aria-live="polite"></p>
+        <div class="meal-grid" id="meal-grid"><p class="empty">Wczytywanie…</p></div>
+      </section>
+
+      <section class="card" role="tabpanel" id="panel-czas" aria-labelledby="tab-czas" hidden>
+        <h2 class="card-title">Wolny czas</h2>
+        <p class="note">
+          Zaznacz, kiedy w tygodniu masz czas na treningi, zakupy i gotowanie: kliknij i przeciągnij w górę
+          lub w dół. Jedna kratka to 5 minut. Przeciągnięcie po zaznaczonym fragmencie usuwa zaznaczenie.
+          Zmiany zapisują się dopiero po kliknięciu „Zapisz wolny czas”.
+        </p>
+        <div class="alert" hidden data-alert="free"></div>
+        <div class="toolbar">
+          <ul class="legend">
+            <li><span class="swatch preview"></span> zaznaczanie</li>
+            <li><span class="swatch on"></span> wolny czas</li>
+          </ul>
+          <button class="btn btn-secondary btn-sm" type="button" id="clear-btn">Wyczyść wszystko</button>
+        </div>
+        <div id="editor"><p class="empty">Wczytywanie…</p></div>
+        <ul class="free-summary" id="summary" aria-live="polite"></ul>
+        <div class="actions">
+          <button class="btn btn-secondary" type="button" id="free-reset-btn">Cofnij zmiany</button>
+          <button class="btn btn-primary" type="button" id="free-save-btn" disabled>Zapisz wolny czas</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

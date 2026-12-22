@@ -2,3 +2,7 @@ fastapi>=0.100.0
 uvicorn[standard]>=0.23.0
 google-genai
 python-dotenv
+sqlalchemy
+email-validator
+bcrypt
+python-multipart

@@ -14,6 +14,7 @@ DEFAULT_MEALS = [
         "ostre": 0,
         "czas_przygotowania": 10,
         "koszt": "niski",
+        "kalorie": 450,
     },
     {
         "nazwa": "Kurczak z ryżem i brokułami",
@@ -24,6 +25,7 @@ DEFAULT_MEALS = [
         "ostre": 0,
         "czas_przygotowania": 25,
         "koszt": "niski",
+        "kalorie": 600,
     },
     {
         "nazwa": "Makaron pełnoziarnisty z sosem pomidorowym i ciecierzycą",
@@ -34,6 +36,7 @@ DEFAULT_MEALS = [
         "ostre": 1,
         "czas_przygotowania": 20,
         "koszt": "niski",
+        "kalorie": 550,
     },
     {
         "nazwa": "Pieczony łosoś z kaszą gryczaną i surówką",
@@ -44,6 +47,7 @@ DEFAULT_MEALS = [
         "ostre": 0,
         "czas_przygotowania": 30,
         "koszt": "wysoki",
+        "kalorie": 650,
     },
     {
         "nazwa": "Owsianka białkowa z bananem i masłem orzechowym",
@@ -54,6 +58,7 @@ DEFAULT_MEALS = [
         "ostre": 0,
         "czas_przygotowania": 10,
         "koszt": "niski",
+        "kalorie": 500,
     },
 ]
 
@@ -101,6 +106,8 @@ def assign_meal_to_user(db: Session, user_id: int, meal_id: int) -> UserMeal | N
 def seed_default_meals(db: Session, user_id: int) -> list[Meal]:
     for meal_data in DEFAULT_MEALS:
         meal = get_or_create_meal(db, meal_data)
+        if meal.kalorie is None:
+            meal.kalorie = meal_data.get("kalorie")
         assign_meal_to_user(db, user_id, meal.id)
     db.commit()
     return get_user_meals(db, user_id)
@@ -120,6 +127,7 @@ def create_and_assign_meal(db: Session, meal_in: UserMealAssign) -> Meal | None:
         "ostre": meal_in.ostre,
         "czas_przygotowania": meal_in.czas_przygotowania,
         "koszt": meal_in.koszt.value,
+        "kalorie": meal_in.kalorie,
     }
     meal = get_or_create_meal(db, meal_dict)
     assign_meal_to_user(db, meal_in.user_id, meal.id)

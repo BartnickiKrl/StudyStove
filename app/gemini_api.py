@@ -33,10 +33,20 @@ def generate_text(prompt: str) -> str:
         generation_config=generation_config,
     )
 
-    # Zwrócenie wyniku z ostatniego kroku
-    last_step = interaction.steps[-1]
-    
-    if hasattr(last_step, 'text') and last_step.text:
-        return last_step.text
-        
-    return str(last_step)
+    # SDK skleja tekst odpowiedzi w output_text
+    text = getattr(interaction, 'output_text', None)
+    if text:
+        return text
+
+    # Zapasowo: teksty z kroków "model_output" (krok ma listę content z TextContent)
+    parts = []
+    for step in interaction.steps or []:
+        if getattr(step, 'type', None) != 'model_output':
+            continue
+        for item in getattr(step, 'content', None) or []:
+            if getattr(item, 'text', None):
+                parts.append(item.text)
+    if parts:
+        return "".join(parts)
+
+    raise ValueError("Gemini nie zwrócił tekstu odpowiedzi.")
