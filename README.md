@@ -1,15 +1,15 @@
 # StudyStove
 
-Aplikacja webowa dla studentów, którzy nie mają czasu planować posiłków i treningów, a chcą mieć to z głowy szybko i wygodnie.
+Aplikacja webowa dla studentów, którzy nie mają czasu planować posiłków i treningów, a chcą to zrobić szybko i wygodnie.
 
-Podajesz swoje dane, oceniasz kilka dań i zaznaczasz, kiedy masz wolne. StudyStove (z pomocą Gemini) układa Ci cały tydzień:
+Użytkownik podaje dane, ocenia dania i zaznacza wolne godziny w tygodniu. StudyStove (z pomocą Gemini) układa cały tydzień:
 
 - **posiłki** dopasowane do celu, diety, alergii i budżetu, z kaloriami;
 - **gotowanie** z przepisami, także na kilka dni naprzód;
 - **zakupy** z listą produktów i cenami;
 - **treningi** z uwzględnieniem dojazdu.
 
-Plan widzisz na siatce tygodnia, a po kliknięciu kafelka dostajesz przepis albo listę zakupów. Oceny dań i zawartość lodówki sprawiają, że każdy kolejny tydzień jest lepiej dopasowany.
+Plan jest umieszczony na siatce tygodnia, a po kliknięciu kafelka pokaże się przepis albo lista zakupów. Oceny dań i zawartość lodówki sprawiają, że każdy kolejny tydzień jest lepiej dopasowany.
 
 ## Uruchomienie
 
@@ -26,5 +26,3 @@ Plan widzisz na siatce tygodnia, a po kliknięciu kafelka dostajesz przepis albo
 ## Technologie
 
 FastAPI · SQLAlchemy (SQLite) · Google Gemini · HTML + JavaScript (bez frameworka) · Docker
-
-Jak to działa w środku: [ARCHITEKTURA.md](ARCHITEKTURA.md).
