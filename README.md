@@ -21,7 +21,7 @@ Plan jest umieszczony na siatce tygodnia, a po kliknięciu kafelka pokaże się 
    ```
    docker compose up --build
    ```
-3. Otwórz http://localhost:8000 (dokumentacja API: http://localhost:8000/docs).
+3. Otwórz http://localhost:8000.
 
 ## Technologie
 
