@@ -125,11 +125,18 @@ function renderChecklists() {
       href: "/profile#wolny-czas",
       action: "Wolny czas",
     },
+    {
+      // tylko przypomnienie – pusta lodówka niczego nie blokuje
+      info: true,
+      text: "Sprawdź lodówkę – jeżeli coś Ci zostało, uzupełnij to w profilu",
+      href: "/profile#lodowka",
+      action: "Lodówka",
+    },
   ];
   for (const list of document.querySelectorAll("[data-checklist]")) {
     list.replaceChildren(...items.map((item) => {
-      const li = el("li", undefined, item.done ? "done" : "todo");
-      li.append(el("span", item.done ? "✓" : "!", "check-icon"), el("span", item.text));
+      const li = el("li", undefined, item.info ? "info" : item.done ? "done" : "todo");
+      li.append(el("span", item.info ? "i" : item.done ? "✓" : "!", "check-icon"), el("span", item.text));
       if (!item.done) {
         const link = el("a", item.action, "link-inline");
         link.href = item.href;
@@ -139,7 +146,7 @@ function renderChecklists() {
     }));
   }
   // przycisk w karcie „uzupełnij” prowadzi od razu do pierwszej brakującej zakładki
-  const firstTodo = items.find((i) => !i.done);
+  const firstTodo = items.find((i) => !i.done && !i.info);
   document.getElementById("setup-link").href = firstTodo ? firstTodo.href : "/profile";
 }
 
@@ -153,7 +160,9 @@ async function load() {
   sections.plan.hidden = !plan.generated;
   sections.start.hidden = plan.generated || !isReady();
   sections.setup.hidden = plan.generated || isReady();
-  document.getElementById("next-week-info").hidden = isReady();
+  document.getElementById("next-week-title").textContent = isReady()
+    ? "Przed zaplanowaniem nowego tygodnia:"
+    : "Zanim zaplanujesz nowy tydzień, uzupełnij dane w profilu:";
   for (const button of document.querySelectorAll("[data-generate]")) button.disabled = !isReady();
   // W zaplanowanym tygodniu pokazujemy tylko aktywności, bez pozostałego wolnego czasu
   const planned = slots.filter((s) => s.activity_type !== "wolny");

@@ -30,6 +30,7 @@
         <button class="tab" type="button" role="tab" id="tab-dane" aria-controls="panel-dane" aria-selected="true">Dane personalne</button>
         <button class="tab" type="button" role="tab" id="tab-oceny" aria-controls="panel-oceny" aria-selected="false" tabindex="-1">Oceny dań <span class="tab-badge" id="unrated-badge" hidden></span></button>
         <button class="tab" type="button" role="tab" id="tab-czas" aria-controls="panel-czas" aria-selected="false" tabindex="-1">Wolny czas <span class="tab-badge" id="free-badge" hidden>!</span></button>
+        <button class="tab" type="button" role="tab" id="tab-lodowka" aria-controls="panel-lodowka" aria-selected="false" tabindex="-1">Lodówka <span class="tab-count" id="fridge-count" hidden></span></button>
       </div>
 
       <section class="card" role="tabpanel" id="panel-dane" aria-labelledby="tab-dane">
@@ -78,6 +79,21 @@
         <div class="actions">
           <button class="btn btn-secondary" type="button" id="free-reset-btn">Cofnij zmiany</button>
           <button class="btn btn-primary" type="button" id="free-save-btn" disabled>Zapisz wolny czas</button>
+        </div>
+      </section>
+
+      <section class="card" role="tabpanel" id="panel-lodowka" aria-labelledby="tab-lodowka" hidden>
+        <h2 class="card-title">Lodówka</h2>
+        <p class="note">
+          Wpisz produkty, które zostały Ci w lodówce – ułożymy plan tak, żeby wykorzystać je w pierwszej kolejności.
+          Każdy produkt w osobnym polu, np. „jajka 6 szt.”. Po każdym ułożeniu planu lista się czyści,
+          bo zakładamy, że produkty zostały zużyte.
+        </p>
+        <div class="alert" hidden data-alert="fridge"></div>
+        <div id="fridge-editor"></div>
+        <div class="actions">
+          <button class="btn btn-secondary" type="button" id="fridge-reset-btn">Cofnij zmiany</button>
+          <button class="btn btn-primary" type="button" id="fridge-save-btn" disabled>Zapisz lodówkę</button>
         </div>
       </section>
     </div>

@@ -146,7 +146,7 @@ export const PROFILE_SECTIONS = [
       { name: "diet_type", label: "Rodzaj diety", kind: "select", required: true },
       { name: "workouts_per_week", label: "Treningi w tygodniu", kind: "number", min: 0, max: 14, step: 1, required: true },
       { name: "workout_duration", label: "Czas treningu", kind: "number", suffix: "min", unitText: "w minutach", min: 15, max: 300, step: 5, required: true },
-      { name: "workout_commute", label: "Dojazd na trening", hint: "w jedną stronę", kind: "number", suffix: "min", unitText: "w minutach, w jedną stronę", min: 0, max: 180, step: 1, required: true },
+      { name: "workout_commute", label: "Dojazd na trening", hint: "w jedną stronę", kind: "number", suffix: "min", unitText: "w minutach, w jedną stronę", min: 0, max: 180, step: 5, required: true },
       { name: "budget", label: "Budżet tygodniowy", kind: "number", suffix: "zł", unitText: "w złotych", min: 0, step: 0.01, required: true },
     ],
   },
@@ -156,7 +156,6 @@ export const PROFILE_SECTIONS = [
       { name: "allergies", label: "Alergie", kind: "multi" },
       { name: "kitchen_equipment", label: "Sprzęt kuchenny, który masz", kind: "multi" },
       { name: "preferences", label: "Preferencje", kind: "list", hint: "oddziel przecinkami", placeholder: "np. kurczak, makaron, ostre" },
-      { name: "fridge_contents", label: "Zawartość lodówki", kind: "list", hint: "oddziel przecinkami", placeholder: "np. jajka, mleko, ser" },
     ],
   },
 ];
@@ -279,7 +278,12 @@ function validationMessage(control) {
   if (v.typeMismatch && control.type === "email") return "Podaj poprawny adres e-mail.";
   if (v.rangeUnderflow) return `Najmniejsza dopuszczalna wartość to ${control.min}.`;
   if (v.rangeOverflow) return `Największa dopuszczalna wartość to ${control.max}.`;
-  if (v.stepMismatch) return control.step === "1" ? "Podaj liczbę całkowitą." : `Podaj wartość z dokładnością do ${control.step}.`;
+  if (v.stepMismatch) {
+    if (control.step === "1") return "Podaj liczbę całkowitą.";
+    // czas w planie liczymy w kratkach po 5 minut
+    if (Number(control.step) >= 1) return `Podaj wielokrotność ${control.step} (np. ${control.min || 0}, ${Number(control.min || 0) + Number(control.step)}, ${Number(control.min || 0) + 2 * Number(control.step)}).`;
+    return `Podaj wartość z dokładnością do ${control.step}.`;
+  }
   // tooShort przeglądarka zgłasza tylko po edycji pola, więc sprawdzamy ręcznie
   if (control.minLength > 0 && control.value.length < control.minLength) {
     return `Wpisz co najmniej ${control.minLength} znaków.`;
@@ -347,6 +351,7 @@ function translateError(item) {
     case "int_from_float": return "Podaj liczbę całkowitą.";
     case "float_parsing": return "Podaj liczbę.";
     case "enum": return "Wybierz wartość z listy.";
+    case "multiple_of": return `Wartość musi być wielokrotnością ${ctx.multiple_of}.`;
     case "value_error": return item.msg.replace(/^Value error, /, "");
     default: return item.msg;
   }

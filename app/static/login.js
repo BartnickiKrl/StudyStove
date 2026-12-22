@@ -4,6 +4,7 @@ import {
   validateForm, setFieldError, clearErrorOnInput,
   showAlert, hideAlert, showApiError, setBusy,
 } from "./common.js";
+import { createFridgeEditor } from "./fridge.js";
 
 // Zalogowany użytkownik nie musi widzieć tego ekranu
 if (getToken()) location.replace("/plan");
@@ -83,6 +84,7 @@ loginForm.addEventListener("submit", async (event) => {
 
 // ---------- Rejestracja ----------
 let formReady = false;
+const fridge = createFridgeEditor(document.getElementById("register-fridge"));
 api("/users/options")
   .then((options) => {
     renderProfileFields(document.getElementById("register-profile-fields"), options);
@@ -118,6 +120,7 @@ registerForm.addEventListener("submit", async (event) => {
         email: email.value.trim(),
         password: password.value,
         ...readProfileValues(registerForm),
+        fridge_contents: fridge.getValues(),
       },
     });
   } catch (err) {

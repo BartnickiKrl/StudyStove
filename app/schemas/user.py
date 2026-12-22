@@ -50,8 +50,9 @@ class UserCreate(BaseModel):
     age: int = Field(gt=12, lt=120)
     budget: float = Field(ge=0)
     workouts_per_week: int = Field(ge=0, le=14)
-    workout_commute: int = Field(default=0, ge=0, le=180)  # dojazd na trening w jedną stronę (min)
-    workout_duration: int = Field(default=60, ge=15, le=300)  # czas samego treningu (min)
+    # Czas w planie liczymy w kratkach po 5 minut, więc obie wartości są wielokrotnością 5
+    workout_commute: int = Field(default=0, ge=0, le=180, multiple_of=5)  # dojazd na trening w jedną stronę (min)
+    workout_duration: int = Field(default=60, ge=15, le=300, multiple_of=5)  # czas samego treningu (min)
 
     gender: Gender
     training_goal: TrainingGoal
@@ -68,6 +69,8 @@ class UserCreate(BaseModel):
     def parse_comma_separated(cls, v):
         if isinstance(v, str):
             return [item.strip().lower() for item in v.split(",") if item.strip()]
+        if isinstance(v, list):  # lista z pól formularza: bez pustych pozycji i zbędnych spacji
+            return [str(item).strip() for item in v if str(item).strip()]
         return v
 
     # bcrypt obsługuje maks. 72 bajty – dłuższe hasło skończyłoby się błędem 500
@@ -85,8 +88,8 @@ class UserUpdate(BaseModel):
     gender: Gender | None = None
     budget: float | None = Field(default=None, ge=0)
     workouts_per_week: int | None = Field(default=None, ge=0, le=14)
-    workout_commute: int | None = Field(default=None, ge=0, le=180)
-    workout_duration: int | None = Field(default=None, ge=15, le=300)
+    workout_commute: int | None = Field(default=None, ge=0, le=180, multiple_of=5)
+    workout_duration: int | None = Field(default=None, ge=15, le=300, multiple_of=5)
     
     training_goal: TrainingGoal | None = None
     diet_type: DietType | None = None
@@ -103,6 +106,8 @@ class UserUpdate(BaseModel):
             return None
         if isinstance(v, str):
             return [item.strip().lower() for item in v.split(",") if item.strip()]
+        if isinstance(v, list):  # lista z pól formularza: bez pustych pozycji i zbędnych spacji
+            return [str(item).strip() for item in v if str(item).strip()]
         return v
 
 # Informacje zwracane użytkownikowi po zalogowaniu lub przy pobieraniu danych

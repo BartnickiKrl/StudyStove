@@ -6,6 +6,7 @@ import {
 } from "./common.js";
 import { createMealCard, ratingText } from "./ratings.js";
 import { DAYS, DAY_NAME, fmt, createFreeTimeEditor } from "./schedule.js";
+import { createFridgeEditor } from "./fridge.js";
 
 const form = document.getElementById("profile-form");
 const alertEl = document.querySelector("#panel-dane [data-alert]");
@@ -22,16 +23,18 @@ function showUser(user) {
 }
 
 // ---------- Zakładki: Dane personalne / Oceny dań / Wolny czas ----------
-const TAB_HASH = { dane: "", oceny: "#oceny", czas: "#wolny-czas" };
+const TAB_HASH = { dane: "", oceny: "#oceny", czas: "#wolny-czas", lodowka: "#lodowka" };
 const tabs = {
   dane: document.getElementById("tab-dane"),
   oceny: document.getElementById("tab-oceny"),
   czas: document.getElementById("tab-czas"),
+  lodowka: document.getElementById("tab-lodowka"),
 };
 const panels = {
   dane: document.getElementById("panel-dane"),
   oceny: document.getElementById("panel-oceny"),
   czas: document.getElementById("panel-czas"),
+  lodowka: document.getElementById("panel-lodowka"),
 };
 const TAB_NAMES = Object.keys(tabs);
 
@@ -135,8 +138,59 @@ document.getElementById("free-reset-btn").addEventListener("click", () => {
 });
 document.getElementById("clear-btn").addEventListener("click", () => editor?.clear());
 
+// ---------- Lodówka ----------
+const fridgeSaveBtn = document.getElementById("fridge-save-btn");
+const fridgeAlert = document.querySelector('[data-alert="fridge"]');
+let savedFridge = [];
+const fridge = createFridgeEditor(document.getElementById("fridge-editor"), [], {
+  onChange: () => {
+    hideAlert(fridgeAlert);
+    updateFridgeSave();
+  },
+});
+const fridgeUnsaved = () => JSON.stringify(fridge.getValues()) !== JSON.stringify(savedFridge);
+
+function updateFridgeSave() {
+  fridgeSaveBtn.disabled = !fridgeUnsaved();
+}
+
+function renderFridge(items) {
+  fridge.setValues(items);
+  updateFridgeSave();
+}
+
+function renderFridgeCount() {
+  const count = document.getElementById("fridge-count");
+  count.hidden = !savedFridge.length;
+  count.textContent = savedFridge.length;
+  count.title = `Produkty w lodówce: ${savedFridge.length}`;
+}
+
+fridgeSaveBtn.addEventListener("click", async () => {
+  setBusy(fridgeSaveBtn, true, "Zapisywanie…");
+  try {
+    const user = await api("/users/me", { method: "PATCH", json: { fridge_contents: fridge.getValues() } });
+    savedFridge = user.fridge_contents;
+    currentUser = user;
+    renderFridge(savedFridge);
+    renderFridgeCount();
+    showAlert(fridgeAlert, "success", savedFridge.length ? "Zapisano zawartość lodówki." : "Lodówka jest pusta – zapisano.");
+  } catch (err) {
+    if (err.status === 401) return goToLogin("sesja");
+    showAlert(fridgeAlert, "error", `Nie udało się zapisać lodówki. ${err.message}`);
+  } finally {
+    setBusy(fridgeSaveBtn, false);
+    updateFridgeSave();
+  }
+});
+
+document.getElementById("fridge-reset-btn").addEventListener("click", () => {
+  hideAlert(fridgeAlert);
+  renderFridge(savedFridge);
+});
+
 window.addEventListener("beforeunload", (event) => {
-  if (freeUnsaved) event.preventDefault();
+  if (freeUnsaved || fridgeUnsaved()) event.preventDefault();
 });
 
 // ---------- Powitanie po rejestracji: co jeszcze zostało do uzupełnienia ----------
@@ -213,6 +267,7 @@ function renderMeals() {
 // #oceny-12 -> zakładka ocen i podświetlona fiszka dania 12 (link z „Mój plan”), #wolny-czas -> wolny czas
 function openFromHash() {
   if (location.hash === "#wolny-czas") return showTab("czas");
+  if (location.hash === "#lodowka") return showTab("lodowka");
   const match = location.hash.match(/^#oceny(?:-(\d+))?$/);
   if (!match) return;
   showTab("oceny");
@@ -237,6 +292,9 @@ async function init() {
     showUser(user);
     meals = rated;
     savedIntervals = free.intervals;
+    savedFridge = user.fridge_contents ?? [];
+    renderFridge(savedFridge);
+    renderFridgeCount();
     renderMeals();
     renderFreeBadge();
     loading.hidden = true;

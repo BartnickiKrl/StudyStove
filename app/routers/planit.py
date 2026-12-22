@@ -104,6 +104,9 @@ def generate_plan(current_user: User = Depends(get_current_user), db: Session = 
     saved, warnings, error = None, [], None
     try:
         saved, warnings = schedule_service.apply_generated(db, current_user, schedule_service.parse_response(response))
+        # Produkty z lodówki zostały wykorzystane w nowym planie – lodówka startuje od zera
+        current_user.fridge_contents = []
+        db.commit()
     except ValueError as e:  # także json.JSONDecodeError
         db.rollback()
         error = f"Nie udało się zapisać planu: {e}"

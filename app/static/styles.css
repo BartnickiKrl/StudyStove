@@ -517,7 +517,7 @@ input:focus-visible, select:focus-visible { border-color: var(--accent); }
 .week-block.type-jedzenie { gap: 0; padding-top: 2px; padding-bottom: 2px; }
 
 /* ---------- Oceny dań: fiszki i gwiazdki ---------- */
-.profile-tabs { max-width: 600px; }
+.profile-tabs { max-width: 760px; }
 .profile-tabs .tab { white-space: nowrap; }
 .tab-badge {
   display: inline-block;
@@ -617,3 +617,53 @@ button.star:hover { transform: scale(1.12); }
 @media (max-width: 560px) {
   .profile-tabs .tab { padding: 8px 6px; font-size: 0.88rem; white-space: normal; }
 }
+
+/* ---------- Lodówka ---------- */
+.tab-count {
+  display: inline-block;
+  min-width: 20px;
+  margin-left: 4px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--border);
+  color: var(--text);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+.tab-count[hidden] { display: none; }
+.fridge-list { display: grid; gap: 8px; max-width: 520px; margin: 0; padding: 0; list-style: none; }
+.fridge-list li { display: flex; gap: 8px; }
+.fridge-list input { flex: 1; min-width: 0; }
+.fridge-remove {
+  flex: 0 0 44px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.fridge-remove:hover { border-color: #fca5a5; background: #fef2f2; color: #b91c1c; }
+.fridge-remove:focus-visible, .fridge-add:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+/* „+” ma szerokość pola (bez kolumny z przyciskiem usuwania) */
+.fridge-add {
+  display: block;
+  width: calc(min(100%, 520px) - 52px);
+  margin-top: 8px;
+  padding: 8px;
+  border: 2px dashed var(--accent);
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: inherit;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+.fridge-add:hover:not(:disabled) { background: #ffe4cc; }
+.fridge-add:disabled { border-color: var(--border); background: var(--surface-sunken); color: #c4b8ad; cursor: not-allowed; }
+.fridge-hint { min-height: 1.2em; margin: 6px 0 0; color: var(--muted); font-size: 0.85rem; }
+.checklist .info .check-icon { background: var(--surface-sunken); color: var(--muted); font-style: italic; font-family: Georgia, serif; }
