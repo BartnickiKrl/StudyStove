@@ -11,6 +11,7 @@ from app.schemas.plan import ActivityType, DayOfWeek
 from app.services import meal as meal_service
 from app.services import rating as rating_service
 from app.services import schedule as schedule_service
+from app.ml import przewidywanie as ml
 
 DAY_NAMES = {
     "MON": "poniedziałek", "TUE": "wtorek", "WED": "środa", "THU": "czwartek",
@@ -78,6 +79,24 @@ def _meals_section(db: Session, user: User) -> str:
         "Dania, które użytkownik już zna (możesz je wykorzystać ponownie pod tą samą nazwą):\n" + "\n".join(lines)
         + "\nOceny 1–5 mówią, jak bardzo danie smakowało: dania z oceną 4–5 chętnie powtarzaj i proponuj podobne, "
         "dań z oceną 1–2 NIE używaj ponownie i unikaj podobnych, ocena 3 – używaj rzadko."
+    )
+
+
+def _ml_section(db: Session, user: User) -> str:
+    try:
+        rek = ml.rekomendacje(rating_service.list_rated_meals(db, user))
+    except Exception:
+        rek = None
+    if not rek:
+        return "Brak przewidywan modelu ML (za malo ocen)."
+    linie = [f"- Najbardziej pasujace typy dan: {_join(rek['pasujace_kategorie'])}"]
+    if rek["niepasujace_kategorie"]:
+        linie.append(f"- Najmniej pasujace typy dan: {_join(rek['niepasujace_kategorie'])}")
+    linie.append(f"- Przyklady dan, ktore prawdopodobnie posmakuja: {_join(rek['przyklady'])}")
+    return (
+        "Model ML na podstawie ocen uzytkownika przewiduje:\n" + "\n".join(linie)
+        + "\nProponuj wiecej dan z pasujacych typow, a mniej z niepasujacych. "
+        "Alergie, dieta i budzet maja zawsze pierwszenstwo."
     )
 
 
@@ -197,6 +216,7 @@ def build_prompt(db: Session, user: User) -> str:
         "gotowania, zakupów i treningów na cały tydzień (poniedziałek–niedziela) dla poniższego użytkownika.",
         "DANE UŻYTKOWNIKA:\n" + _user_section(user),
         "DANIA:\n" + _meals_section(db, user),
+        "PREFERENCJE (MODEL ML):\n" + _ml_section(db, user),
         "WOLNY CZAS:\n" + _free_time_section(db, user),
         "\n".join([
             "ZASADY:",
