@@ -6,3 +6,6 @@ sqlalchemy
 email-validator
 bcrypt
 python-multipart
+scikit-learn
+pandas
+numpy

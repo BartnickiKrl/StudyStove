@@ -1,0 +1,65 @@
+nazwa,kategoria,mieso,ryba,wege,ostre,czas_przygotowania,koszt,kalorie
+Spaghetti bolognese,makaron,1,0,0,0,30,sredni,650
+Makaron z kurczakiem i szpinakiem,makaron,1,0,0,0,25,sredni,600
+Penne z warzywami,makaron,0,0,1,0,20,niski,520
+Makaron z pesto,makaron,0,0,1,0,15,sredni,580
+Makaron z tunczykiem,makaron,0,1,0,0,15,niski,560
+Spaghetti aglio olio z chili,makaron,0,0,1,1,15,niski,500
+Makaron z serem i brokulami,makaron,0,0,1,0,20,niski,610
+Lasagne,makaron,1,0,0,0,60,wysoki,720
+Ryz z kurczakiem curry,ryz,1,0,0,1,30,sredni,640
+Ryz z warzywami stir fry,ryz,0,0,1,0,20,niski,480
+Risotto z pieczarkami,ryz,0,0,1,0,40,sredni,550
+Ryz z lososiem i brokulem,ryz,0,1,0,0,30,wysoki,620
+Burrito bowl z wolowina,ryz,1,0,0,1,30,wysoki,700
+Ryz z ciecierzyca curry,ryz,0,0,1,1,30,niski,560
+Smazony ryz z jajkiem,ryz,0,0,1,0,15,niski,520
+Kasza gryczana z gulaszem,kasze,1,0,0,0,50,sredni,650
+Kasza bulgur z warzywami,kasze,0,0,1,0,20,niski,450
+Kuskus z kurczakiem,kasze,1,0,0,0,20,sredni,580
+Kasza jaglana z owocami,kasze,0,0,1,0,15,niski,420
+Pierogi ruskie,kasze,0,0,1,0,40,niski,600
+Pomidorowa z makaronem,zupa,0,0,1,0,30,niski,350
+Rosol z makaronem,zupa,1,0,0,0,90,sredni,400
+Krem z dyni,zupa,0,0,1,0,35,niski,300
+Zupa tajska z krewetkami,zupa,0,1,0,1,30,wysoki,420
+Grochowka,zupa,1,0,0,0,60,niski,450
+Krem z brokulow,zupa,0,0,1,0,25,niski,280
+Chili con carne,zupa,1,0,0,1,45,sredni,560
+Zupa soczewicowa,zupa,0,0,1,1,35,niski,380
+Salatka grecka,salatka,0,0,1,0,10,sredni,350
+Salatka z kurczakiem,salatka,1,0,0,0,15,sredni,420
+Salatka z tunczykiem,salatka,0,1,0,0,10,sredni,380
+Salatka z kasza i feta,salatka,0,0,1,0,20,sredni,450
+Salatka cezar,salatka,1,0,0,0,20,sredni,500
+Salatka z ciecierzyca,salatka,0,0,1,0,10,niski,400
+Wrap z kurczakiem,kanapka,1,0,0,0,15,sredni,520
+Tosty z serem i szynka,kanapka,1,0,0,0,10,niski,450
+Kanapki z jajkiem i awokado,kanapka,0,0,1,0,10,sredni,420
+Burger wolowy domowy,kanapka,1,0,0,0,30,wysoki,750
+Tortilla z fasola,kanapka,0,0,1,1,15,niski,500
+Kanapka z lososiem,kanapka,0,1,0,0,10,wysoki,430
+Hummus z warzywami i pieczywem,kanapka,0,0,1,0,10,niski,400
+Owsianka z bananem,sniadanie,0,0,1,0,10,niski,400
+Jajecznica z pomidorami,sniadanie,0,0,1,0,10,niski,350
+Omlet z warzywami,sniadanie,0,0,1,0,15,niski,380
+Twarozek ze szczypiorkiem,sniadanie,0,0,1,0,5,niski,280
+Jogurt z granola i owocami,sniadanie,0,0,1,0,5,sredni,380
+Placki owsiane,sniadanie,0,0,1,0,20,niski,450
+Szakszuka,sniadanie,0,0,1,1,20,niski,400
+Kurczak pieczony z ziemniakami,danie_miesne,1,0,0,0,60,sredni,680
+Kotlet schabowy z ziemniakami,danie_miesne,1,0,0,0,40,sredni,800
+Indyk z warzywami na patelni,danie_miesne,1,0,0,0,25,sredni,500
+Klopsiki w sosie pomidorowym,danie_miesne,1,0,0,0,40,sredni,620
+Gulasz wieprzowy z kasza,danie_miesne,1,0,0,0,70,sredni,700
+Kurczak teriyaki z ryzem,danie_miesne,1,0,0,0,30,sredni,640
+Losos pieczony z ziemniakami,danie_rybne,0,1,0,0,35,wysoki,620
+Dorsz z ryzem i warzywami,danie_rybne,0,1,0,0,30,wysoki,500
+Ryba w panierce z surowka,danie_rybne,0,1,0,0,30,sredni,600
+Pasta z makreli z pieczywem,danie_rybne,0,1,0,0,10,niski,450
+Tofu stir fry z warzywami,danie_vegetarianska,0,0,1,1,25,sredni,480
+Kotlety z ciecierzycy,danie_vegetarianska,0,0,1,0,40,niski,520
+Leczo z cukinia,danie_vegetarianska,0,0,1,0,35,niski,380
+Faszerowana papryka z ryzem,danie_vegetarianska,0,0,1,0,50,niski,450
+Curry z soczewica,danie_vegetarianska,0,0,1,1,35,niski,520
+Zapiekanka ziemniaczana z serem,danie_vegetarianska,0,0,1,0,50,niski,650
